@@ -1,3 +1,15 @@
+## [2026-12-10] Build #7
+
+### Changes
+- 0747247 ci: remove workflow that deleted published releases
+
+### Build Status
+- Prefix Validation: failure
+- APK Build: skipped
+- Emulator Tests: skipped
+
+---
+
 ## [2026-12-10] Build #1
 
 ### Changes
