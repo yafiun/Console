@@ -14,18 +14,6 @@
   <p>Package: <code>app.console</code> · Android 7.0+ · No root required</p>
 </div>
 
-## Screenshots
-
-<div align="center">
-  <img src="docs/images/screenshot-1.jpg" width="230" alt="Terminal screen" />
-  &nbsp;&nbsp;
-  <img src="docs/images/screenshot-2.jpg" width="230" alt="Sessions drawer" />
-  &nbsp;&nbsp;
-  <img src="docs/images/screenshot-3.jpg" width="230" alt="Environment drawer" />
-</div>
-
-<p align="center"><em>App screenshots: terminal, sessions drawer, and Environment drawer.</em></p>
-
 ## What is Console?
 
 Console runs the latest Ubuntu LTS userspace on Android. Because Android cannot execute

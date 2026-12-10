@@ -10,16 +10,6 @@
 
 Console M3 keeps the standard Console environment and adds a modern Material 3 Expressive interface. It uses the `app.console` package name and prefix, so upstream Console packages and tools work without path rewriting.
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/yafiun/Console/main/docs/images/screenshot-1.jpg?v=console" width="220" alt="Terminal screen" />
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/yafiun/Console/main/docs/images/screenshot-2.jpg" width="220" alt="Sessions drawer" />
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/yafiun/Console/main/docs/images/screenshot-3.jpg" width="220" alt="Environment drawer" />
-</div>
-
-<p align="center"><em>App screenshots: terminal, sessions drawer, and Environment drawer.</em></p>
-
 ## Highlights
 
 - Full terminal with sessions, scrollback, extra keys, and Console:API support.
