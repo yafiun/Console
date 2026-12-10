@@ -1,3 +1,15 @@
+## [2026-12-10] Build #1
+
+### Changes
+- 5204ef5 Initial commit: Console 2.1.4 (Ubuntu 26.04 proot terminal)
+
+### Build Status
+- Prefix Validation: failure
+- APK Build: skipped
+- Emulator Tests: skipped
+
+---
+
 # Changelog
 
 All notable changes to this Console app are documented here.
