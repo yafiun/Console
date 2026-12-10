@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shell Material 3 Expressive theme colors (dark). -->
+    <color name="shell_primary">#9CD67D</color>
+    <color name="shell_on_primary">#0B2000</color>
+    <color name="shell_primary_container">#215800</color>
+    <color name="shell_on_primary_container">#B7F397</color>
+    <color name="shell_secondary">#BDCBB0</color>
+    <color name="shell_on_secondary">#283420</color>
+    <color name="shell_secondary_container">#3E4A36</color>
+    <color name="shell_on_secondary_container">#D9E7CB</color>
+    <color name="shell_tertiary">#A2CED8</color>
+    <color name="shell_on_tertiary">#003640</color>
+    <color name="shell_tertiary_container">#204E57</color>
+    <color name="shell_on_tertiary_container">#BEEAF4</color>
+    <color name="shell_background">#11140E</color>
+    <color name="shell_on_background">#E2E4DB</color>
+    <color name="shell_surface">#11140E</color>
+    <color name="shell_on_surface">#E2E4DB</color>
+    <color name="shell_surface_variant">#424940</color>
+    <color name="shell_on_surface_variant">#C2C9BB</color>
+    <color name="shell_outline">#8C9387</color>
+    <color name="shell_link">#58A6FF</color>
+    <color name="shell_error">#FFB4AB</color>
+    <color name="shell_on_error">#690005</color>
+</resources>

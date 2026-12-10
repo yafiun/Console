@@ -1,0 +1,21 @@
+name: Trigger Console Library Builds on Jitpack
+
+on:
+  release:
+    types:
+      - published
+
+jobs:
+  trigger-console-library-builds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set vars
+        run: echo "CONSOLE_LIB_VERSION=${GITHUB_REF/refs\/tags\/v/}" >> $GITHUB_ENV # Do not include "v" prefix
+      - name: Echo release
+        run: echo "Triggering console library builds on jitpack for '$CONSOLE_LIB_VERSION' release after waiting for 3 mins"
+      - name: Trigger console library builds on jitpack
+        run: |
+          sleep 180 # It will take some time for the new tag to be detected by Jitpack
+          curl --max-time 600 --no-progress-meter "https://jitpack.io/com/console/console-app/terminal-emulator/$CONSOLE_LIB_VERSION/terminal-emulator-$CONSOLE_LIB_VERSION.pom"
+          curl --max-time 600 --no-progress-meter "https://jitpack.io/com/console/console-app/terminal-view/$CONSOLE_LIB_VERSION/terminal-view-$CONSOLE_LIB_VERSION.pom"
+          curl --max-time 600 --no-progress-meter "https://jitpack.io/com/console/console-app/console-shared/$CONSOLE_LIB_VERSION/console-shared-$CONSOLE_LIB_VERSION.pom"

@@ -1,0 +1,293 @@
+package app.console.shared.console.shell.command.runner.terminal
+
+import android.content.Context
+import android.system.OsConstants
+
+import com.google.common.base.Joiner
+import app.console.shared.R
+import app.console.shared.shell.command.ExecutionCommand
+import app.console.shared.shell.command.environment.ShellEnvironmentUtils
+import app.console.shared.shell.command.environment.UnixShellEnvironment
+import app.console.shared.shell.command.result.ResultData
+import app.console.shared.errors.Errno
+import app.console.shared.logger.Logger
+import app.console.shared.shell.command.environment.IShellEnvironment
+import app.console.shared.shell.ShellUtils
+import app.console.terminal.TerminalSession
+import app.console.terminal.TerminalSessionClient
+
+import java.io.File
+import java.util.Collections
+
+/**
+ * A class that maintains info for foreground Console sessions.
+ * It also provides a way to link each [TerminalSession] with the [ExecutionCommand]
+ * that started it.
+ */
+class ConsoleSession private constructor(
+    private val mTerminalSession: TerminalSession,
+    private val mExecutionCommand: ExecutionCommand,
+    private val mConsoleSessionClient: ConsoleSessionClient?,
+    private val mSetStdoutOnExit: Boolean
+) {
+
+    /**
+     * Signal that this [ConsoleSession] has finished.  This should be called when
+     * [TerminalSessionClient.onSessionFinished] callback is received by the caller.
+     *
+     * If the processes has finished, then sets [ResultData.stdout], [ResultData.stderr]
+     * and [ResultData.exitCode] for the [mExecutionCommand] of the `consoleTask`
+     * and then calls [processConsoleSessionResult] to process the result.
+     */
+    fun finish() {
+        // If process is still running, then ignore the call
+        if (mTerminalSession.isRunning) return
+
+        val exitCode = mTerminalSession.exitStatus
+
+        if (exitCode == 0)
+            Logger.logDebug(LOG_TAG, "The \"${mExecutionCommand.getCommandIdAndLabelLogString()}\" ConsoleSession exited normally")
+        else
+            Logger.logDebug(LOG_TAG, "The \"${mExecutionCommand.getCommandIdAndLabelLogString()}\" ConsoleSession exited with code: $exitCode")
+
+        // If the execution command has already failed, like SIGKILL was sent, then don't continue
+        if (mExecutionCommand.isStateFailed()) {
+            Logger.logDebug(LOG_TAG, "Ignoring setting \"${mExecutionCommand.getCommandIdAndLabelLogString()}\" ConsoleSession state to ExecutionState.EXECUTED and processing results since it has already failed")
+            return
+        }
+
+        mExecutionCommand.resultData.exitCode = exitCode
+
+        if (this.mSetStdoutOnExit)
+            mExecutionCommand.resultData.stdout.append(ShellUtils.getTerminalSessionTranscriptText(mTerminalSession, true, false))
+
+        if (!mExecutionCommand.setState(ExecutionCommand.ExecutionState.EXECUTED))
+            return
+
+        processConsoleSessionResult(this, null)
+    }
+
+    /**
+     * Kill this [ConsoleSession] by sending a [OsConstants.SIGILL] to its [mTerminalSession]
+     * if its still executing.
+     *
+     * @param context The [Context] for operations.
+     * @param processResult If set to `true`, then the [processConsoleSessionResult]
+     *                      will be called to process the failure.
+     */
+    fun killIfExecuting(context: Context, processResult: Boolean) {
+        // If execution command has already finished executing, then no need to process results or send SIGKILL
+        if (mExecutionCommand.hasExecuted()) {
+            Logger.logDebug(LOG_TAG, "Ignoring sending SIGKILL to \"${mExecutionCommand.getCommandIdAndLabelLogString()}\" ConsoleSession since it has already finished executing")
+            return
+        }
+
+        Logger.logDebug(LOG_TAG, "Send SIGKILL to \"${mExecutionCommand.getCommandIdAndLabelLogString()}\" ConsoleSession")
+        if (mExecutionCommand.setStateFailed(Errno.ERRNO_FAILED.getCode(), context.getString(R.string.error_sending_sigkill_to_process))) {
+            if (processResult) {
+                mExecutionCommand.resultData.exitCode = 137 // SIGKILL
+
+                // Get whatever output has been set till now in case its needed
+                if (this.mSetStdoutOnExit)
+                    mExecutionCommand.resultData.stdout.append(ShellUtils.getTerminalSessionTranscriptText(mTerminalSession, true, false))
+
+                processConsoleSessionResult(this, null)
+            }
+        }
+
+        // Send SIGKILL to process
+        mTerminalSession.finishIfRunning()
+    }
+
+    val terminalSession: TerminalSession
+        get() = mTerminalSession
+
+    val executionCommand: ExecutionCommand
+        get() = mExecutionCommand
+
+    interface ConsoleSessionClient {
+        /**
+         * Callback function for when [ConsoleSession] exits.
+         *
+         * @param consoleSession The [ConsoleSession] that exited.
+         */
+        fun onConsoleSessionExited(consoleSession: ConsoleSession)
+    }
+
+    companion object {
+        private const val LOG_TAG = "ConsoleSession"
+
+        /**
+         * Start execution of an [ExecutionCommand] with [Runtime.exec].
+         *
+         * The [ExecutionCommand.executable], must be set, [ExecutionCommand.commandLabel],
+         * [ExecutionCommand.arguments] and [ExecutionCommand.workingDirectory] may optionally
+         * be set.
+         *
+         * If [ExecutionCommand.executable] is `null`, then a default shell is automatically
+         * chosen.
+         *
+         * @param currentPackageContext The [Context] for operations. This must be the context for
+         *                              the current package and not the context of a `sharedUserId` package,
+         *                              since environment setup may be dependent on current package.
+         * @param executionCommand The [ExecutionCommand] containing the information for execution command.
+         * @param terminalSessionClient The [TerminalSessionClient] interface implementation.
+         * @param consoleSessionClient The [ConsoleSessionClient] interface implementation.
+         * @param shellEnvironmentClient The [IShellEnvironment] interface implementation.
+         * @param additionalEnvironment The additional shell environment variables to export. Existing
+         *                              variables will be overridden.
+         * @param setStdoutOnExit If set to `true`, then the [ResultData.stdout]
+         *                        available in the [ConsoleSessionClient.onConsoleSessionExited]
+         *                        callback will be set to the [TerminalSession] transcript. The session
+         *                        transcript will contain both stdout and stderr combined, basically
+         *                        anything sent to the the pseudo terminal /dev/pts, including PS1 prefixes.
+         *                        Set this to `true` only if the session transcript is required,
+         *                        since this requires extra processing to get it.
+         * @return Returns the [ConsoleSession]. This will be `null` if failed to start the execution command.
+         */
+        @JvmStatic
+        fun execute(
+            currentPackageContext: Context,
+            executionCommand: ExecutionCommand,
+            terminalSessionClient: TerminalSessionClient,
+            consoleSessionClient: ConsoleSessionClient?,
+            shellEnvironmentClient: IShellEnvironment,
+            additionalEnvironment: HashMap<String, String>?,
+            setStdoutOnExit: Boolean
+        ): ConsoleSession? {
+            val executable = executionCommand.executable
+            if (executable != null && executable.isEmpty())
+                executionCommand.executable = null
+            
+            var workingDirectory = executionCommand.workingDirectory
+            if (workingDirectory.isNullOrEmpty())
+                workingDirectory = shellEnvironmentClient.getDefaultWorkingDirectoryPath()
+            if (workingDirectory.isEmpty())
+                workingDirectory = "/"
+            executionCommand.workingDirectory = workingDirectory
+
+            var defaultBinPath: String = shellEnvironmentClient.getDefaultBinPath()
+            if (defaultBinPath.isEmpty())
+                defaultBinPath = "/system/bin"
+
+            var isLoginShell = false
+            var executablePath = executionCommand.executable
+            if (executablePath == null) {
+                if (!executionCommand.isFailsafe) {
+                    for (shellBinary in UnixShellEnvironment.LOGIN_SHELL_BINARIES) {
+                        val shellFile = File(defaultBinPath, shellBinary)
+                        if (shellFile.canExecute()) {
+                            executablePath = shellFile.absolutePath
+                            executionCommand.executable = executablePath
+                            break
+                        }
+                    }
+                }
+
+                if (executablePath == null) {
+                    // Fall back to system shell as last resort:
+                    // Do not start a login shell since ~/.profile may cause startup failure if its invalid.
+                    // /system/bin/sh is provided by mksh (not toybox) and does load .mkshrc but for android its set
+                    // to /system/etc/mkshrc even though its default is ~/.mkshrc.
+                    // So /system/etc/mkshrc must still be valid for failsafe session to start properly.
+                    // https://cs.android.com/android/platform/superproject/+/android-11.0.0_r3:external/mksh/src/main.c;l=663
+                    // https://cs.android.com/android/platform/superproject/+/android-11.0.0_r3:external/mksh/src/main.c;l=41
+                    // https://cs.android.com/android/platform/superproject/+/android-11.0.0_r3:external/mksh/Android.bp;l=114
+                    executablePath = "/system/bin/sh"
+                    executionCommand.executable = executablePath
+                } else {
+                    isLoginShell = true
+                }
+            }
+
+            // Setup command args
+            val commandArgs = shellEnvironmentClient.setupShellCommandArguments(executablePath, executionCommand.arguments)
+
+            executablePath = commandArgs[0]
+            executionCommand.executable = executablePath
+            val processName = (if (isLoginShell) "-" else "") + ShellUtils.getExecutableBasename(executablePath)
+
+            val arguments = arrayOfNulls<String>(commandArgs.size)
+            arguments[0] = processName
+            if (commandArgs.size > 1) System.arraycopy(commandArgs, 1, arguments, 1, commandArgs.size - 1)
+
+            @Suppress("UNCHECKED_CAST")
+            executionCommand.arguments = arguments as Array<String>
+
+            if (executionCommand.commandLabel == null)
+                executionCommand.commandLabel = processName
+
+            // Setup command environment
+            val environment = shellEnvironmentClient.setupShellCommandEnvironment(currentPackageContext, executionCommand)
+            if (additionalEnvironment != null)
+                environment.putAll(additionalEnvironment)
+            val environmentList = ShellEnvironmentUtils.convertEnvironmentToEnviron(environment)
+            Collections.sort(environmentList)
+            val environmentArray = environmentList.toTypedArray()
+
+            if (!executionCommand.setState(ExecutionCommand.ExecutionState.EXECUTING)) {
+                executionCommand.setStateFailed(Errno.ERRNO_FAILED.getCode(), currentPackageContext.getString(R.string.error_failed_to_execute_console_session_command, executionCommand.getCommandIdAndLabelLogString()))
+                processConsoleSessionResult(null, executionCommand)
+                return null
+            }
+
+            Logger.logDebugExtended(LOG_TAG, executionCommand.toString())
+            Logger.logVerboseExtended(LOG_TAG, "\"${executionCommand.getCommandIdAndLabelLogString()}\" ConsoleSession Environment:\n" +
+                Joiner.on("\n").join(environmentArray))
+
+            val finalWorkingDirectory = executionCommand.workingDirectory ?: "/"
+            val finalArguments = executionCommand.arguments
+
+            Logger.logDebug(LOG_TAG, "Running \"${executionCommand.getCommandIdAndLabelLogString()}\" ConsoleSession")
+            val terminalSession = TerminalSession(executablePath,
+                finalWorkingDirectory, finalArguments ?: emptyArray(), environmentArray,
+                executionCommand.terminalTranscriptRows, terminalSessionClient)
+
+            if (executionCommand.shellName != null) {
+                terminalSession.mSessionName = executionCommand.shellName
+            }
+
+            return ConsoleSession(terminalSession, executionCommand, consoleSessionClient, setStdoutOnExit)
+        }
+
+        /**
+         * Process the results of [ConsoleSession] or [ExecutionCommand].
+         *
+         * Only one of `consoleSession` and `executionCommand` must be set.
+         *
+         * If the `consoleSession` and its [mConsoleSessionClient] are not `null`,
+         * then the [ConsoleSessionClient.onConsoleSessionExited]
+         * callback will be called.
+         *
+         * @param consoleSession The [ConsoleSession], which should be set if
+         *                  [execute]
+         *                   successfully started the process.
+         * @param executionCommand The [ExecutionCommand], which should be set if
+         *                          [execute]
+         *                          failed to start the process.
+         */
+        private fun processConsoleSessionResult(consoleSession: ConsoleSession?, executionCommand: ExecutionCommand?) {
+            var execCmd = executionCommand
+            if (consoleSession != null)
+                execCmd = consoleSession.mExecutionCommand
+
+            if (execCmd == null) return
+
+            if (execCmd.shouldNotProcessResults()) {
+                Logger.logDebug(LOG_TAG, "Ignoring duplicate call to process \"${execCmd.getCommandIdAndLabelLogString()}\" ConsoleSession result")
+                return
+            }
+
+            Logger.logDebug(LOG_TAG, "Processing \"${execCmd.getCommandIdAndLabelLogString()}\" ConsoleSession result")
+
+            if (consoleSession != null && consoleSession.mConsoleSessionClient != null) {
+                consoleSession.mConsoleSessionClient.onConsoleSessionExited(consoleSession)
+            } else {
+                // If a callback is not set and execution command didn't fail, then we set success state now
+                // Otherwise, the callback host can set it himself when its done with the consoleSession
+                if (!execCmd.isStateFailed())
+                    execCmd.setState(ExecutionCommand.ExecutionState.SUCCESS)
+            }
+        }
+    }
+}

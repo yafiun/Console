@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- BaseActivity Light DarkActionBar theme. -->
+    <style name="Theme.BaseActivity.Light.DarkActionBar" parent="Theme.Material3.Light">
+        <item name="colorPrimary">@color/shell_primary</item>
+        <item name="colorOnPrimary">@color/shell_on_primary</item>
+        <item name="colorPrimaryContainer">@color/shell_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/shell_on_primary_container</item>
+
+        <item name="colorSecondary">@color/shell_secondary</item>
+        <item name="colorOnSecondary">@color/shell_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/shell_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/shell_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/shell_tertiary</item>
+        <item name="colorOnTertiary">@color/shell_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/shell_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/shell_on_tertiary_container</item>
+
+        <item name="colorSurface">@color/shell_surface</item>
+        <item name="colorOnSurface">@color/shell_on_surface</item>
+        <item name="colorSurfaceVariant">@color/shell_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/shell_on_surface_variant</item>
+        <item name="colorOutline">@color/shell_outline</item>
+
+        <item name="android:fontFamily">@font/gflex_variable</item>
+        <item name="fontFamily">@font/gflex_variable</item>
+
+        <item name="android:statusBarColor" tools:targetApi="l">@android:color/transparent</item>
+        <item name="android:navigationBarColor" tools:targetApi="l">@android:color/transparent</item>
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+        <item name="android:textColorLink">@color/shell_link</item>
+
+        <item name="alertDialogTheme">@style/ThemeOverlay.BaseDialog.DayNight</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.BaseDialog.DayNight</item>
+    </style>
+
+    <style name="Theme.BaseActivity.Light.NoActionBar" parent="Theme.BaseActivity.Light.DarkActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- BaseActivity DayNight DarkActionBar theme. -->
+    <style name="Theme.BaseActivity.DayNight.DarkActionBar" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/shell_primary</item>
+        <item name="colorOnPrimary">@color/shell_on_primary</item>
+        <item name="colorPrimaryContainer">@color/shell_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/shell_on_primary_container</item>
+
+        <item name="colorSecondary">@color/shell_secondary</item>
+        <item name="colorOnSecondary">@color/shell_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/shell_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/shell_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/shell_tertiary</item>
+        <item name="colorOnTertiary">@color/shell_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/shell_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/shell_on_tertiary_container</item>
+
+        <item name="colorSurface">@color/shell_surface</item>
+        <item name="colorOnSurface">@color/shell_on_surface</item>
+        <item name="colorSurfaceVariant">@color/shell_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/shell_on_surface_variant</item>
+        <item name="colorOutline">@color/shell_outline</item>
+
+        <item name="android:fontFamily">@font/gflex_variable</item>
+        <item name="fontFamily">@font/gflex_variable</item>
+
+        <item name="android:statusBarColor" tools:targetApi="l">@android:color/transparent</item>
+        <item name="android:navigationBarColor" tools:targetApi="l">@android:color/transparent</item>
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+        <item name="android:textColorLink">@color/shell_link</item>
+
+        <item name="alertDialogTheme">@style/ThemeOverlay.BaseDialog.DayNight</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.BaseDialog.DayNight</item>
+    </style>
+
+    <style name="Theme.BaseActivity.DayNight.NoActionBar" parent="Theme.BaseActivity.DayNight.DarkActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- BaseActivity extended classes Day/Dark NoActionBar themes. -->
+    <style name="Theme.MediaViewActivity.Light" parent="Theme.BaseActivity.Light.NoActionBar"/>
+    <style name="Theme.MarkdownViewActivity.Light" parent="Theme.MediaViewActivity.Light"/>
+    <style name="Theme.MediaViewActivity.DayNight" parent="Theme.BaseActivity.DayNight.NoActionBar"/>
+    <style name="Theme.MarkdownViewActivity.DayNight" parent="Theme.MediaViewActivity.DayNight"/>
+
+    <!-- BaseDialog themes. -->
+    <style name="ThemeOverlay.BaseDialog.Light" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/shell_primary</item>
+        <item name="colorOnPrimary">@color/shell_on_primary</item>
+        <item name="colorSurface">@color/shell_surface</item>
+        <item name="colorOnSurface">@color/shell_on_surface</item>
+        <item name="materialAlertDialogTitlePanelStyle">@style/BaseDialog.Title.Panel</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/BaseDialog.Message.Text.Light</item>
+    </style>
+
+    <style name="ThemeOverlay.BaseDialog.DayNight" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/shell_primary</item>
+        <item name="colorOnPrimary">@color/shell_on_primary</item>
+        <item name="colorSurface">@color/shell_surface</item>
+        <item name="colorOnSurface">@color/shell_on_surface</item>
+        <item name="materialAlertDialogTitlePanelStyle">@style/BaseDialog.Title.Panel</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/BaseDialog.Message.Text.Light</item>
+    </style>
+
+    <style name="ThemeOverlay.MessageDialog.DayNight" parent="ThemeOverlay.BaseDialog.DayNight"/>
+
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background_markdown_code_inline">#1F000000</color>
+    <color name="background_markdown_code_block">#0F000000</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="red_400">#FF0000</color>
+    <color name="red_800">#C4001D</color>
+
+    <color name="grey_200">#EEEEEE</color>
+    <color name="grey_400">#BDBDBD</color>
+    <color name="grey_500">#9E9E9E</color>
+    <color name="grey_800">#424242</color>
+    <color name="grey_900">#212121</color>
+
+    <color name="red_error">#DC143C</color>
+    <color name="red_error_link">#FC143C</color>
+
+    <color name="blue_link_light">#0969DA</color>
+    <color name="blue_link_dark">#58A6FF</color>
+
+    <!-- Shell Material 3 Expressive theme colors (light). -->
+    <color name="shell_primary">#386A20</color>
+    <color name="shell_on_primary">#FFFFFFFF</color>
+    <color name="shell_primary_container">#B7F397</color>
+    <color name="shell_on_primary_container">#0B2000</color>
+    <color name="shell_secondary">#55624C</color>
+    <color name="shell_on_secondary">#FFFFFFFF</color>
+    <color name="shell_secondary_container">#D9E7CB</color>
+    <color name="shell_on_secondary_container">#131F0D</color>
+    <color name="shell_tertiary">#3A656E</color>
+    <color name="shell_on_tertiary">#FFFFFFFF</color>
+    <color name="shell_tertiary_container">#BEEAF4</color>
+    <color name="shell_on_tertiary_container">#001F25</color>
+    <color name="shell_background">#F8FAF1</color>
+    <color name="shell_on_background">#1A1C18</color>
+    <color name="shell_surface">#F8FAF1</color>
+    <color name="shell_on_surface">#1A1C18</color>
+    <color name="shell_surface_variant">#DEE5D5</color>
+    <color name="shell_on_surface_variant">#424940</color>
+    <color name="shell_outline">#72796E</color>
+    <color name="shell_link">#0969DA</color>
+    <color name="shell_error">#BA1A1A</color>
+    <color name="shell_on_error">#FFFFFFFF</color>
+</resources>

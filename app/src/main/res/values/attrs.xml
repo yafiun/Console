@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="consoleActivityDrawerBackground" format="reference" />
+    <attr name="consoleActivityDrawerImageTint" format="reference" />
+</resources>

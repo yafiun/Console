@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="main_accent">#FBFBFB</color>
+    <color name="hint_accent">#4A4A4A</color>
+    <!-- Widget colors (Material 3 Expressive dark). -->
+    <color name="widget_background_color">#F211140E</color>
+    <color name="widget_outline">#8C9387</color>
+    <color name="widget_text_primary">#E2E4DB</color>
+    <color name="widget_text_secondary">#C2C9BB</color>
+    <color name="widget_header">#32352E</color>
+</resources>

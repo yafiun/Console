@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/terminal_toolbar_text_input_button"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="48dp"
+        android:layout_height="match_parent"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:backgroundTint="@android:color/transparent"
+        android:text="\u276e"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="24sp"
+        app:cornerRadius="0dp"
+        app:iconPadding="0dp"
+        app:rippleColor="?attr/colorPrimary" />
+
+    <com.google.android.material.textfield.TextInputEditText
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/terminal_toolbar_text_input"
+        android:fontFamily="@font/gflex_variable"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:imeOptions="actionSend|flagNoFullscreen"
+        android:maxLines="1"
+        android:inputType="text"
+        android:importantForAutofill="no"
+        android:backgroundTint="@color/main_accent"
+        android:textColorHighlight="@color/hint_accent"
+        android:paddingTop="0dp"
+        android:textCursorDrawable="@null"
+        android:paddingBottom="0dp"
+        android:hint="@string/extra_keys_command_hint"
+        android:textColorHint="@color/hint_accent"
+        tools:ignore="LabelFor" />
+</LinearLayout>
