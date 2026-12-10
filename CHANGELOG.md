@@ -1,3 +1,15 @@
+## [2026-12-10] Build #9
+
+### Changes
+- fda8476 docs: remove screenshot preview from README and release notes
+
+### Build Status
+- Prefix Validation: failure
+- APK Build: skipped
+- Emulator Tests: skipped
+
+---
+
 ## [2026-12-10] Build #7
 
 ### Changes
