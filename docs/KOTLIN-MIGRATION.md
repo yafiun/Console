@@ -387,7 +387,7 @@ ls app/build/outputs/apk/debug/
 
 - [Kotlin-Java Interop Guide](https://kotlinlang.org/docs/java-interop.html)
 - [Kotlin for Android Developers](https://developer.android.com/kotlin)
-- [Console App Wiki](https://github.com/console/console-app/wiki)
+- [Console Repository](https://github.com/yafiun/Console)
 
 ---
 

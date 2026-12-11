@@ -264,11 +264,7 @@ jobs:
 
 ## Example Plugins
 
-- [console-api-kotlin](https://github.com/console/console-api) - Android API access
-- [console-tasker](https://github.com/console/console-tasker) - Tasker integration
-- [console-widget](https://github.com/console/console-widget) - Home screen widgets
-
 ## Support
 
-- [GitHub Issues](https://github.com/reapercanuk39/console-kotlin-app/issues)
+- [GitHub Issues](https://github.com/yafiun/Console/issues)
 - [Plugin API Reference](./api-reference.md)

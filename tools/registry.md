@@ -269,10 +269,10 @@ To update all tools, run:
 
 ```bash
 # Update APK tools
-sudo /root/console-kotlin-app/scripts/install-apk-tools.sh
+sudo /root/Console/scripts/install-apk-tools.sh
 
 # Update ISO tools
-sudo /root/console-kotlin-app/scripts/install-iso-tools.sh
+sudo /root/Console/scripts/install-iso-tools.sh
 
 # Or use the debug launcher
 ./debug.sh

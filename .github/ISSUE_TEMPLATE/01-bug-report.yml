@@ -6,14 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        **THIS IS A BUG TRACKER OF THE CONSOLE APP. IF YOU HAVE ISSUES WITH A PACKAGE INSIDE THE APP, THEN PLEASE OPEN AN ISSUE AT [CONSOLE/CONSOLE-PACKAGES](https://github.com/console/console-packages) INSTEAD.**
-        If you are unsure if this is a bug with the Console app itself or any of the packages, kindly open up the bug at [console/console-packages](https://github.com/console/console-packages) as it's very likely that it belongs there.
+        Use search before you open an issue to check whether your issue has already been reported and perhaps solved.
 
-        Use search before you open an issue to check whether your issue has been already reported and perhaps solved.
-
-        Android versions 5.x and 6.x are not supported anymore.
-
-        If you have issues installing packages then please see https://github.com/console/console-packages/issues/6726.
+        Include the app version, Android version, device model, and steps to reproduce.
   - type: textarea
     attributes:
       label: Problem description

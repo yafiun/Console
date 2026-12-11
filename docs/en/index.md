@@ -10,4 +10,4 @@ Welcome to documentation for the [Console App].
 
 ##
 
-[Console App]: https://github.com/console/console-app
+[Console App]: https://github.com/yafiun/Console

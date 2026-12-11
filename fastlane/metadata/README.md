@@ -43,11 +43,11 @@ fastlane/metadata/android/en-US/
 Console Kotlin
 
 ### App Website/Source
-https://github.com/reapercanuk39/console-kotlin-app
+https://github.com/yafiun/Console
 
 ### Description
 Console is a terminal emulator with a large set of command line utilities.
-This is a complete Kotlin rewrite of the original Console app.
+Console is a Kotlin-first Android terminal running Ubuntu through proot.
 
 ### License
 GPL-3.0
@@ -72,16 +72,16 @@ Categories:
   - Development
   - System
 License: GPL-3.0-only
-AuthorName: reapercanuk39
-AuthorWebSite: https://github.com/reapercanuk39
-SourceCode: https://github.com/reapercanuk39/console-kotlin-app
-IssueTracker: https://github.com/reapercanuk39/console-kotlin-app/issues
-Changelog: https://github.com/reapercanuk39/console-kotlin-app/releases
+AuthorName: yafiun
+AuthorWebSite: https://github.com/yafiun
+SourceCode: https://github.com/yafiun/Console
+IssueTracker: https://github.com/yafiun/Console/issues
+Changelog: https://github.com/yafiun/Console/releases
 
 AutoName: Console Kotlin
 
 RepoType: git
-Repo: https://github.com/reapercanuk39/console-kotlin-app.git
+Repo: https://github.com/yafiun/Console.git
 
 Builds:
   - versionName: 0.118.0

@@ -13,8 +13,8 @@ Thank you for your interest in contributing! This document explains how to set u
 
 ```bash
 # Clone the repository
-git clone https://github.com/reapercanuk39/console-kotlin-app.git
-cd console-kotlin-app
+git clone https://github.com/yafiun/Console.git
+cd Console
 
 # Build debug APK
 ./gradlew assembleDebug

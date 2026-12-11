@@ -5,7 +5,7 @@ This document describes the architecture of the Console Kotlin app.
 ## 📁 Project Structure
 
 ```
-console-kotlin-app/
+Console/
 ├── app/                          # Main application module
 │   ├── src/main/
 │   │   ├── kotlin/com/console/
@@ -273,7 +273,6 @@ These SSL variables enable HTTPS connections to package mirrors and other secure
 
 ## 📚 Resources
 
-- [Console Wiki](https://wiki.console.com/)
 - [VT100 Escape Sequences](https://vt100.net/docs/)
 - [Android NDK](https://developer.android.com/ndk)
 

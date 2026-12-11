@@ -11,15 +11,14 @@
 ### Console Kotlin App (Primary Project)
 | File | Purpose |
 |------|---------|
-| `/root/console-kotlin-app/README.md` | Project overview, features, build commands |
-| `/root/console-kotlin-app/ARCHITECTURE.md` | Module structure, data flow, environment variables |
-| `/root/console-kotlin-app/CHANGELOG.md` | Version history, recent fixes and features |
-| `/root/console-kotlin-app/ROADMAP.md` | Development priorities and progress tracking |
-| `/root/console-kotlin-app/CONTRIBUTING.md` | Build commands, CI/CD, code style rules |
-| `/root/console-kotlin-app/docs/AI_SESSION_GUIDE.md` | This file - session rules and context |
-| `/root/console-kotlin-app/docs/CUSTOM_BOOTSTRAP_BUILD.md` | Docker package rebuild instructions |
-| `/root/console-kotlin-app/docs/plugin-sdk/README.md` | Plugin API v1.0.0 documentation |
-| `/root/console-kotlin-app/error.md` | Troubleshooting history and solutions |
+| `/root/Console/README.md` | Project overview, features, build commands |
+| `/root/Console/ARCHITECTURE.md` | Module structure, data flow, environment variables |
+| `/root/Console/CHANGELOG.md` | Version history, recent fixes and features |
+| `/root/Console/ROADMAP.md` | Development priorities and progress tracking |
+| `/root/Console/CONTRIBUTING.md` | Build commands, CI/CD, code style rules |
+| `/root/Console/docs/AI_SESSION_GUIDE.md` | This file - session rules and context |
+| `/root/Console/docs/CUSTOM_BOOTSTRAP_BUILD.md` | Docker package rebuild instructions |
+| `/root/Console/docs/plugin-sdk/README.md` | Plugin API v1.0.0 documentation |
 
 ### Related Projects
 | File | Purpose |
@@ -36,7 +35,7 @@
 ### Quick Read Command
 ```bash
 # Read all essential docs in one command:
-cat /root/console-kotlin-app/README.md /root/console-kotlin-app/ARCHITECTURE.md /root/console-kotlin-app/CHANGELOG.md /root/console-kotlin-app/docs/AI_SESSION_GUIDE.md
+cat /root/Console/README.md /root/Console/ARCHITECTURE.md /root/Console/CHANGELOG.md /root/Console/docs/AI_SESSION_GUIDE.md
 ```
 
 ---
@@ -201,7 +200,7 @@ done
 ### Issue: "Certificate verification failed" / "No system certificates available"
 **Symptom:**
 ```
-W: https://mirrors.../InRelease: No system certificates available. Try installing ca-certificates.
+W: https://<mirror>/InRelease: No system certificates available. Try installing ca-certificates.
 Certificate verification failed: The certificate is NOT trusted.
 ```
 
@@ -293,7 +292,6 @@ repo/
 | `CHANGELOG.md` | Version history and changes |
 | `ROADMAP.md` | Development priorities and progress |
 | `CONTRIBUTING.md` | How to contribute |
-| `error.md` | Troubleshooting history and solutions |
 | `docs/CUSTOM_BOOTSTRAP_BUILD.md` | Package rebuild instructions |
 | `docs/AI_SESSION_GUIDE.md` | **This file** - AI session continuity |
 
@@ -530,8 +528,8 @@ docker exec console-package-builder bash -c '
 - Follow Kotlin coding conventions
 
 ### GitHub
-- **Owner:** `reapercanuk39`
-- **Main Repos:** console-kotlin-app, console-kotlin-api, Obsidian, MediaWriter
+- **Owner:** `yafiun`
+- **Main Repos:** Console, console-kotlin-api, Obsidian, MediaWriter
 
 ### Obsidian OS
 - **Default Login:** `obsidian` / `toor`
@@ -762,13 +760,9 @@ update-alternatives: using /data/data/app.console/files/usr/libexec/coreutils/ca
 -bash-5.3$
 ```
 
-**Expected (like original Console):**
+**Expected:**
 ```
 Welcome to Console!
-
-Docs:       https://console.dev/docs
-Donate:     https://console.dev/donate
-Community:  https://console.dev/community
 
 Working with packages:
   Search:  pkg search <query>
@@ -1128,7 +1122,7 @@ usr/                                 # PREFIX ($PREFIX = /data/data/app.console/
 ```
 etc/
 ├── apt/
-│   └── sources.list              # deb https://packages.console.dev/apt/console-main stable main
+│   └── sources.list              # deb <apt-mirror> stable main
 ├── alternatives/
 │   └── README
 ├── bash.bashrc                    # System-wide bash config
@@ -1288,7 +1282,7 @@ Most symlinks point to:
      - `console-app_apt-android-7-debug_x86.apk` (53.9 MB)
    - Verified APK contains correct path: `/data/data/app.console/files/usr`
 
-### Architecture Summary: How console-kotlin-app Achieves Path Independence
+### Architecture Summary: How Console Achieves Path Independence
 
 The core challenge: **ELF binaries contain hardcoded paths to `/data/data/app.console/...`** that cannot be modified without corrupting the binaries.
 
@@ -2288,7 +2282,6 @@ done
 | `ConsoleInstaller.kt` | dpkg wrapper v4.0 with comprehensive rewriting |
 | `app/build.gradle` | Version 1.2.3 |
 | `CHANGELOG.md` | v1.2.3 release notes |
-| `error.md` | Error #29 documentation |
 
 ### Why v1.0.59/v1.1.3 Worked
 Those versions had the comprehensive `grep -rIl` text file rewriting. The v3.0 "optimization" removed it, creating the regression.

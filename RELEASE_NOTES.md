@@ -1,50 +1,48 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/yafiun/Console/main/docs/images/app-icon.png" width="110" alt="Console M3 app icon" />
+  <img src="https://raw.githubusercontent.com/yafiun/Console/main/docs/images/app-icon.png" width="110" alt="Console app icon" />
 
-  <h1>Console M3 v2.1.1</h1>
+  <h1>Console v2.1.9</h1>
 
-  <p><strong>A Kotlin-first Console terminal with a Material 3 Expressive interface.</strong></p>
+  <p><strong>A Kotlin-first Android terminal running Ubuntu 26.04 LTS through proot.</strong></p>
 
   <p>Package: <code>app.console</code> · Android 7.0+ · No root required</p>
 </div>
 
-Console M3 keeps the standard Console environment and adds a modern Material 3 Expressive interface. It uses the `app.console` package name and prefix, so upstream Console packages and tools work without path rewriting.
+Console runs a full Ubuntu 26.04 LTS environment on Android using a bundled proot runtime, with a Material 3 Expressive interface.
 
 ## Highlights
 
-- Full terminal with sessions, scrollback, extra keys, and Console:API support.
-- Upstream Console bootstrap with `apt`, `pkg`, and standard Console packages.
-- Material 3 Expressive UI with dynamic color, HCT palettes, and light/dark/system modes.
+- Full terminal with sessions, scrollback, extra keys, and IME support.
+- Ubuntu 26.04 LTS root filesystem with `apt`, `bash`, `git`, and standard packages.
+- Material 3 Expressive UI with dynamic color and light/dark/system themes.
 - Terminal font, font size, cursor style, and app-to-terminal color mapping.
 - Automatic session restore, backup and restore, and Terminal Health diagnostics.
 - Bootstrap installer with live progress, log console, and network retry handling.
 - Repositories and Tools drawer with search and pull-to-refresh.
+- Terminal notification icon and Monet light/dark launcher icon.
 
 ## Downloads
 
 | Variant | File | Recommended for |
 |---|---|---|
-| arm64-v8a | [Console-M3-v2.1.1-arm64-v8a.apk](https://github.com/yafiun/Console/releases/download/v2.1.1/Console-M3-v2.1.1-arm64-v8a.apk) | Most modern Android devices |
-| armeabi-v7a | [Console-M3-v2.1.1-armeabi-v7a.apk](https://github.com/yafiun/Console/releases/download/v2.1.1/Console-M3-v2.1.1-armeabi-v7a.apk) | Older 32-bit devices |
-| x86_64 | [Console-M3-v2.1.1-x86_64.apk](https://github.com/yafiun/Console/releases/download/v2.1.1/Console-M3-v2.1.1-x86_64.apk) | Emulators and ChromeOS |
-| x86 | [Console-M3-v2.1.1-x86.apk](https://github.com/yafiun/Console/releases/download/v2.1.1/Console-M3-v2.1.1-x86.apk) | Older emulators |
-| universal | [Console-M3-v2.1.1-universal.apk](https://github.com/yafiun/Console/releases/download/v2.1.1/Console-M3-v2.1.1-universal.apk) | Any supported architecture |
+| arm64-v8a | [Console-M3-v2.1.9-arm64-v8a.apk](https://github.com/yafiun/Console/releases/download/v2.1.9/Console-M3-v2.1.9-arm64-v8a.apk) | Most modern Android devices |
+| armeabi-v7a | [Console-M3-v2.1.9-armeabi-v7a.apk](https://github.com/yafiun/Console/releases/download/v2.1.9/Console-M3-v2.1.9-armeabi-v7a.apk) | Older 32-bit devices |
+| x86_64 | [Console-M3-v2.1.9-x86_64.apk](https://github.com/yafiun/Console/releases/download/v2.1.9/Console-M3-v2.1.9-x86_64.apk) | Emulators and ChromeOS |
+| x86 | [Console-M3-v2.1.9-x86.apk](https://github.com/yafiun/Console/releases/download/v2.1.9/Console-M3-v2.1.9-x86.apk) | Older emulators |
+| universal | [Console-M3-v2.1.9-universal.apk](https://github.com/yafiun/Console/releases/download/v2.1.9/Console-M3-v2.1.9-universal.apk) | Any supported architecture |
 
 ## Installation
 
 1. Download the APK for your device, usually `arm64-v8a`.
 2. Allow installation from your browser or file manager if prompted.
-3. Open Console and complete bootstrap setup.
-4. Run `pkg update` after the first launch.
-
-The official Console app uses the same package name. Android will only update it when the signing certificate matches; otherwise, back up your data and uninstall it first.
+3. Open Console and complete the Ubuntu bootstrap.
+4. Run `apt update` after the first launch.
 
 ## Build information
 
-- Version: 2.1.1
-- Version code: 301
+- Version: 2.1.9
+- Version code: 309
 - Minimum Android: 7.0
-- Bootstrap variant: apt-android-7
-- Release APKs are signed with the project's untrusted test key. Use a private key for production distribution.
+- Release APKs are signed with a public test key. Use a private key for production distribution.
 
-This is an independent Console-compatible project, forked from [console/console-app](https://github.com/console/console-app), and is not the official Console app. License: GPLv3.
+This is an independent project. License: GPLv3.

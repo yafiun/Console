@@ -224,17 +224,17 @@ Test the framework locally before bootstrap integration:
 ```bash
 # Set development environment
 export AGENTS_DEV_ROOT=/tmp/test-agents
-export PYTHONPATH=/root/console-kotlin-app
+export PYTHONPATH=/root/Console
 
 # Create directories
 mkdir -p $AGENTS_DEV_ROOT/{models,skills,memory,sandboxes,logs}
 
 # Copy files
-cp -r /root/console-kotlin-app/agents/* $AGENTS_DEV_ROOT/
+cp -r /root/Console/agents/* $AGENTS_DEV_ROOT/
 
 # Run CLI
-python /root/console-kotlin-app/agents/bin/agent list
-python /root/console-kotlin-app/agents/bin/agent validate
+python /root/Console/agents/bin/agent list
+python /root/Console/agents/bin/agent validate
 ```
 
 ## Rollout Plan
