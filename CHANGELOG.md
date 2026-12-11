@@ -1,3 +1,15 @@
+## [2026-12-11] Build #11
+
+### Changes
+- febbd1f docs: refresh app icon preview and remove remaining Termux references
+
+### Build Status
+- Prefix Validation: failure
+- APK Build: skipped
+- Emulator Tests: skipped
+
+---
+
 ## [2026-12-11] Build #10
 
 ### Changes
