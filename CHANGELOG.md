@@ -1,3 +1,15 @@
+## [2026-12-11] Build #10
+
+### Changes
+- d18b663 feat: terminal notification icon and Monet light/dark launcher icon (2.1.9)
+
+### Build Status
+- Prefix Validation: failure
+- APK Build: skipped
+- Emulator Tests: skipped
+
+---
+
 ## [2026-12-10] Build #9
 
 ### Changes
