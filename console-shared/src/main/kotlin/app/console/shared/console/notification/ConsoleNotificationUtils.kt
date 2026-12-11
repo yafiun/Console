@@ -92,11 +92,11 @@ object ConsoleNotificationUtils {
         // not be thrown.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             // Set Icon instead of drawable resource id
-            builder.setSmallIcon(Icon.createWithResource(currentPackageContext, R.drawable.taixu_notification))
+            builder.setSmallIcon(Icon.createWithResource(currentPackageContext, R.drawable.ic_terminal))
         } else {
             // Set drawable resource id used by console-app package
             val iconResId = ResourceUtils.getDrawableResourceId(
-                consolePackageContext, "taixu_notification",
+                consolePackageContext, "ic_terminal",
                 consolePackageContext.packageName, true
             )
             if (iconResId != null) {

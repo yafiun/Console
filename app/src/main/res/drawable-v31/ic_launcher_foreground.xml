@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ launcher foreground: primary Monet color on a secondary dark background. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:translateX="24"
+        android:translateY="24"
+        android:scaleX="2.5"
+        android:scaleY="2.5">
+
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="@android:color/system_accent1_900"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M4,18 C5.167,15.9 7.9,13.167 10,12 C7.9,10.833 5.167,8.1 4,6 M20,18 L11,18" />
+    </group>
+
+</vector>

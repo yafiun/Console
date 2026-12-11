@@ -271,7 +271,7 @@ class RunCommandService : Service() {
         builder.setShowWhen(false)
 
         // Set notification icon
-        builder.setSmallIcon(R.drawable.taixu_notification)
+        builder.setSmallIcon(R.drawable.ic_terminal)
 
         // Set background color for small notification icon
         builder.setColor(0xFF607D8B.toInt())

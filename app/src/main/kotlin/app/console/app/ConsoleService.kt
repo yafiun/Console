@@ -776,7 +776,7 @@ class ConsoleService : Service(), AppShell.AppShellClient, ConsoleSession.Consol
         ) ?: return null
 
         builder.setShowWhen(false)
-        builder.setSmallIcon(R.drawable.taixu_notification)
+        builder.setSmallIcon(R.drawable.ic_terminal)
         builder.setColor(0xFF607D8B.toInt())
         builder.setOngoing(true)
 

@@ -257,7 +257,7 @@ class PluginHostImpl(
             }
             
             val notification = NotificationCompat.Builder(context, "console_plugin_$pluginId")
-                .setSmallIcon(R.drawable.taixu_notification)
+                .setSmallIcon(R.drawable.ic_terminal)
                 .setContentTitle(title)
                 .setContentText(content)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)

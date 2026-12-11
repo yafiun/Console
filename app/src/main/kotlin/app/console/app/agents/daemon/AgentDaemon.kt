@@ -422,7 +422,7 @@ class AgentDaemon @Inject constructor(
         return NotificationCompat.Builder(context, CHANNEL_ID)
             .setContentTitle("Console Agent Daemon")
             .setContentText(statusText)
-            .setSmallIcon(R.drawable.taixu_notification)
+            .setSmallIcon(R.drawable.ic_terminal)
             .setOngoing(true)
             .setContentIntent(pendingIntent)
             .setPriority(NotificationCompat.PRIORITY_LOW)

@@ -292,7 +292,7 @@ class AgentService : Service() {
         return builder
             .setContentTitle("Console Agent Daemon")
             .setContentText(statusText)
-            .setSmallIcon(R.drawable.taixu_notification)
+            .setSmallIcon(R.drawable.ic_terminal)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
             .build()
