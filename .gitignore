@@ -54,3 +54,7 @@ repo/**/*.deb
 # Public test signing key used by this fork's debug/release builds
 !app/testkey_untrusted.jks
 .kotlin/
+
+# Python caches
+__pycache__/
+*.py[cod]

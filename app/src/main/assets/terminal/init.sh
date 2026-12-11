@@ -4,7 +4,7 @@ shopt -s checkwinsize
 
 export PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/games:/usr/local/bin:/usr/local/sbin:$SCRIPTS_DIR:$PATH
 export SHELL="bash"
-# Termux-style PREFIX must not leak into the Linux shell (nvm rejects it).
+# PREFIX must not leak into the Linux shell (nvm rejects it).
 unset PREFIX
 unset LD_LIBRARY_PATH
 
